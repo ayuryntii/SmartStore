@@ -58,6 +58,13 @@ Sistem ini memecahkan berbagai tantangan krusial operasional ritel: pencatatan t
 - **Super Admin**: Akses penuh ke master data produk, manajemen pemasok (*supplier*), pengadaan restok, analisis moving average, pembukuan keuangan, dan manajemen akun staf.
 - **Kasir Operational**: Akses cepat ke halaman POS penjualan kasir, pengecekan ketersediaan fisik stok barang di rak, pencatatan transaksi utang, dan pembayaran cicilan pelanggan.
 
+### 7. 💬 WhatsApp Business & Interactive Chatbot Center (0821-2519-8230)
+- **Zero-Cost Architecture**: Dirancang khusus untuk efisiensi operasional UMKM tanpa ketergantungan pada Meta Developer API berbayar.
+- **Automated Debt Reminder (1-Klik WA)**: Kasir dapat mengirimkan pengingat ramah tagihan piutang dan jatuh tempo lengkap dengan rincian faktur dan rekening pembayaran langsung ke nomor WhatsApp pelanggan.
+- **Interactive Chatbot Commands**: Konsumen dapat mengecek ketersediaan stok & harga sembako real-time (`!stok beras`), cek sisa utang (`!tagihan [nama]`), info promo (`!promo`), nomor rekening transfer (`!rekening`), dan jam buka toko (`!jam`).
+- **Digital Receipt via WhatsApp**: Kirim bukti struk belanja kasir secara instan dan hemat kertas ke kontak pembeli.
+- **Floating WhatsApp Smart Assistant**: Widget asisten virtual melayang di sisi beranda maupun dashboard aplikasi.
+
 ---
 
 ## 🛠️ Technology Stack

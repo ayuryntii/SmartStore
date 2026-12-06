@@ -17,12 +17,21 @@ use App\Http\Controllers\RencanaBelanjaController;
 use App\Http\Controllers\RiwayatAktivitasController;
 use App\Http\Controllers\SatuanController;
 use App\Http\Controllers\StokController;
+use App\Http\Controllers\WhatsAppController;
 use Illuminate\Support\Facades\Route;
 
 // Landing page utama sebelum login
 Route::get('/', function () {
-    return view('welcome');
+    $katalogBarang = \App\Models\Barang::with(['kategori', 'satuan'])
+        ->where('status_aktif', true)
+        ->orderBy('stok_saat_ini', 'desc')
+        ->take(12)
+        ->get();
+    return view('welcome', compact('katalogBarang'));
 })->name('home');
+
+// Public WhatsApp Chatbot Simulation Endpoint
+Route::post('/whatsapp/simulate', [WhatsAppController::class, 'simulate'])->name('whatsapp.simulate');
 
 // Guest Authentication Routes
 Route::middleware('guest')->group(function () {
@@ -54,6 +63,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/piutang/{pelanggan}', [PiutangController::class, 'show'])->name('piutang.show');
         Route::post('/piutang/bayar', [PiutangController::class, 'bayar'])->name('piutang.bayar');
         Route::post('/piutang/pelanggan/{pelanggan}/bayar', [PiutangController::class, 'bayarPelanggan'])->name('piutang.bayar-pelanggan');
+
+        // Layanan WhatsApp Business & Chatbot Warung
+        Route::get('/whatsapp', [WhatsAppController::class, 'index'])->name('whatsapp.index');
     });
 
     // MODULE: Khusus Admin (Tabel 2.3: Kelola Barang, Stok, Pembelian, Pemasok, Rencana Belanja, Analisis, Laporan, Pengguna)
