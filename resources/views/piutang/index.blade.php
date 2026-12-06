@@ -145,8 +145,15 @@
                                             class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-white bg-brand-700 hover:bg-brand-800 shadow-sm transition">
                                             Bayar
                                         </button>
+                                        <button type="button"
+                                            onclick="kirimTagihanRowWA('{{ $sale->nomor_faktur }}', '{{ addslashes($sale->pelanggan?->nama_pelanggan ?? 'Pelanggan') }}', '{{ $sale->pelanggan?->nomor_telepon ?? '' }}', '{{ number_format($sale->total_tagihan, 0, ',', '.') }}', '{{ number_format($sale->sisa_tagihan, 0, ',', '.') }}', '{{ $sale->tanggal_jatuh_tempo ? $sale->tanggal_jatuh_tempo->format('d/m/Y') : '-' }}', '{{ $sale->status_pembayaran === 'jatuh_tempo' ? 'LEWAT JATUH TEMPO' : 'Menjelang Jatuh Tempo' }}')"
+                                            title="Kirim Pengingat Tagihan via WhatsApp (082125198230)"
+                                            class="px-2 py-1 rounded-lg text-[11px] font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition flex items-center gap-1">
+                                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                            <span>WA</span>
+                                        </button>
                                     @endif
-                                    <a href="{{ route('penjualan.show', $sale->id) }}" class="p-1 rounded text-slate-400 hover:text-slate-700">
+                                    <a href="{{ route('penjualan.show', $sale->id) }}" class="p-1 rounded text-slate-400 hover:text-slate-700" title="Lihat Detail">
                                         <i data-lucide="eye" class="w-4 h-4"></i>
                                     </a>
                                 </div>
@@ -232,6 +239,26 @@
     }
     function closeBayarModal() {
         document.getElementById('modalBayar').classList.add('hidden');
+    }
+
+    function kirimTagihanRowWA(faktur, pelanggan, telepon, total, sisa, tempo, status) {
+        let phone = (telepon || '').trim();
+        if (phone.startsWith('08')) {
+            phone = '628' + phone.substring(2);
+        } else if (!phone) {
+            phone = '6282125198230';
+        }
+
+        const msg = `Halo Bapak/Ibu *${pelanggan}*,\n\n`
+                  + `Semoga selalu dalam keadaan sehat. Kami dari kasir *Warung Sembako (RetailCore)* ingin menyampaikan pengingat ramah mengenai catatan transaksi belanja:\n\n`
+                  + `🧾 *No. Faktur:* ${faktur}\n`
+                  + `💵 *Total Belanja:* Rp ${total}\n`
+                  + `💰 *Sisa Tagihan:* Rp ${sisa}\n`
+                  + `📅 *Jatuh Tempo:* ${tempo} (${status})\n\n`
+                  + `Pembayaran dapat dilakukan langsung di kasir toko atau transfer ke rekening BCA 123-456-7890 a.n Ayu Rianti.\n`
+                  + `Konfirmasi pembayaran dapat dibalas ke WhatsApp resmi kami di *082125198230*. Terima kasih banyak! 🙏😊`;
+
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 </script>
 @endsection

@@ -29,6 +29,12 @@
                 <span>Cetak Struk</span>
             </a>
 
+            <button type="button" onclick="kirimStrukWA()"
+                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Kirim Struk WA</span>
+            </button>
+
             @if($penjualan->sisa_tagihan > 0 && $penjualan->status_penjualan === 'selesai')
                 <button type="button" onclick="openBayarModal('{{ $penjualan->id }}', '{{ $penjualan->nomor_faktur }}', '{{ $penjualan->sisa_tagihan }}')"
                     class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
@@ -240,6 +246,35 @@
     }
     function closeBatalModal() {
         document.getElementById('modalBatal').classList.add('hidden');
+    }
+
+    function kirimStrukWA() {
+        let phone = "{{ $penjualan->pelanggan?->nomor_telepon ?? '' }}".trim();
+        if (phone.startsWith('08')) {
+            phone = '628' + phone.substring(2);
+        } else if (!phone) {
+            phone = '6282125198230';
+        }
+
+        const msg = `🧾 *STRUK PEMBELIAN RESMI WARUNG*\n`
+                  + `━━━━━━━━━━━━━━━━━━━━━━━\n`
+                  + `No. Faktur : *{{ $penjualan->nomor_faktur }}*\n`
+                  + `Waktu      : {{ $penjualan->tanggal_penjualan->format('d/m/Y H:i') }}\n`
+                  + `Kasir      : {{ $penjualan->pengguna?->nama ?? 'Kasir' }}\n`
+                  + `Pelanggan  : *{{ $penjualan->pelanggan?->nama_pelanggan ?? 'Pelanggan Umum' }}*\n`
+                  + `━━━━━━━━━━━━━━━━━━━━━━━\n`
+                  + `*Rincian Belanja:*\n`
+                  @foreach($penjualan->detailPenjualan as $det)
+                  + `• {{ addslashes($det->barang?->nama_barang ?? 'Barang') }} ({{ (int)$det->jumlah }}x @Rp {{ number_format($det->harga_satuan, 0, ',', '.') }}) = Rp {{ number_format($det->subtotal, 0, ',', '.') }}\n`
+                  @endforeach
+                  + `━━━━━━━━━━━━━━━━━━━━━━━\n`
+                  + `*TOTAL BELANJA : Rp {{ number_format($penjualan->total_tagihan, 0, ',', '.') }}*\n`
+                  + `Status         : {{ strtoupper($penjualan->status_pembayaran) }}\n`
+                  + `━━━━━━━━━━━━━━━━━━━━━━━\n`
+                  + `Terima kasih telah berbelanja di Warung Sembako kami!\n`
+                  + `Layanan WhatsApp Resmi: *082125198230*`;
+
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 </script>
 @endsection

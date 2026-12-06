@@ -487,7 +487,7 @@
     @else
     <!-- DASHBOARD KASIR (TRANSAKSI & PEMBAYARAN) -->
     <!-- Quick Action Shortcut Cards: Pilihan Transaksi Tunai vs Utang -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <!-- 1. Transaksi Tunai -->
         <a href="{{ route('penjualan.create', ['tipe' => 'tunai']) }}"
            class="p-5 bg-[#76944C] hover:bg-[#688442] text-white rounded-2xl shadow-sm transition flex items-center justify-between group">
@@ -537,6 +537,19 @@
             </div>
             <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center group-hover:scale-110 transition shrink-0 text-slate-700">
                 <i data-lucide="package-search" class="w-6 h-6"></i>
+            </div>
+        </a>
+
+        <!-- 5. Chatbot & Layanan WhatsApp -->
+        <a href="{{ route('whatsapp.index') }}"
+           class="p-5 bg-[#075E54] hover:bg-[#064e46] text-white rounded-2xl shadow-sm transition flex items-center justify-between group">
+            <div>
+                <span class="text-xs uppercase font-bold tracking-wider text-emerald-200">WA Business</span>
+                <h4 class="text-lg font-black mt-0.5">Chatbot WA</h4>
+                <p class="text-xs text-emerald-100/90 mt-1">Tagihan & cek stok (082125198230)</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center group-hover:scale-110 transition shrink-0">
+                <i data-lucide="message-circle" class="w-6 h-6"></i>
             </div>
         </a>
     </div>

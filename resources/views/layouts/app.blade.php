@@ -351,6 +351,20 @@
                     <span x-show="!sidebarCollapsed">Pencatatan Utang</span>
                 </a>
 
+                <!-- Layanan WhatsApp & Chatbot (Admin & Kasir) -->
+                <div x-show="!sidebarCollapsed" class="pt-4 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    WhatsApp & Chatbot
+                </div>
+
+                <a href="{{ route('whatsapp.index') }}"
+                    class="flex items-center justify-between px-3 py-2.5 rounded-xl transition duration-150 {{ request()->routeIs('whatsapp.*') ? 'bg-emerald-700 text-white font-semibold shadow-sm' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white' }}">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="message-circle" class="w-5 h-5 shrink-0 text-emerald-400"></i>
+                        <span x-show="!sidebarCollapsed">Chatbot WA Center</span>
+                    </div>
+                    <span x-show="!sidebarCollapsed" class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">0821-2519-8230</span>
+                </a>
+
                 @if(auth()->user()->isAdmin())
                     <!-- ADMIN ONLY: Pengadaan & Pemasok -->
                     <div x-show="!sidebarCollapsed" class="pt-4 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">
@@ -646,6 +660,9 @@
             </form>
         </div>
     </div>
+
+    <!-- FLOATING WHATSAPP CHATBOT WIDGET -->
+    @include('components.whatsapp-widget')
 
     <script>
         lucide.createIcons();

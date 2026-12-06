@@ -150,8 +150,9 @@
                 <!-- Desktop Navigation Menu -->
                 <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
                     <a href="#fitur" class="hover:text-brand-700 transition">Fitur Utama</a>
+                    <a href="#katalog" class="hover:text-brand-700 transition">Katalog Sembako</a>
                     <a href="#matriks-peran" class="hover:text-brand-700 transition">Matriks Hak Akses</a>
-                    <a href="#tentang" class="hover:text-brand-700 transition">Tim Capstone</a>
+                    <a href="#tentang" class="hover:text-brand-700 transition">Tentang</a>
                 </div>
 
                 <!-- CTA Button -->
@@ -413,6 +414,88 @@
         </div>
     </section>
 
+    <!-- KATALOG SEMBAKO DIGITAL UMKM (LIVE SHOWCASE) -->
+    <section id="katalog" class="py-20 bg-white border-b border-surface-200" x-data="{ searchQuery: '' }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+                <div class="space-y-3">
+                    <span class="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-50 text-brand-800 border border-brand-200">
+                        Katalog Sembako Digital Real-Time
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                        Cek Harga & Ketersediaan Stok Fisik Warung
+                    </h2>
+                    <p class="text-sm text-slate-600 max-w-2xl leading-relaxed">
+                        Data produk berikut terhubung secara <em>live</em> dengan database inventaris multi-batch FEFO dan kasir POS RetailCore. Anda dapat langsung memesan via WhatsApp resmi <strong class="text-emerald-700">0821-2519-8230</strong>.
+                    </p>
+                </div>
+
+                <!-- Live Search Box -->
+                <div class="w-full md:w-80">
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" x-model="searchQuery" placeholder="Cari beras, minyak, mie..." 
+                               class="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-brand-600 bg-slate-50">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            @if(isset($katalogBarang) && $katalogBarang->count() > 0)
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    @foreach($katalogBarang as $item)
+                        <div x-show="!searchQuery || '{{ strtolower($item->nama_barang) }}'.includes(searchQuery.toLowerCase())"
+                             class="p-5 rounded-3xl bg-[#FFFDF8] border border-surface-200 hover:border-brand-400 hover:shadow-xl hover:shadow-brand-900/5 transition duration-200 flex flex-col justify-between group">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
+                                        {{ $item->kategori?->nama_kategori ?? 'Sembako' }}
+                                    </span>
+                                    @if($item->stok_saat_ini > $item->stok_minimum)
+                                        <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Ready ({{ (int)$item->stok_saat_ini }})
+                                        </span>
+                                    @elseif($item->stok_saat_ini > 0)
+                                        <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Menipis ({{ (int)$item->stok_saat_ini }})
+                                        </span>
+                                    @else
+                                        <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Habis
+                                        </span>
+                                    @endif
+                                </div>
+
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900 group-hover:text-brand-700 transition leading-snug">
+                                        {{ $item->nama_barang }}
+                                    </h4>
+                                    <span class="text-[10px] font-mono text-slate-400 block mt-0.5">SKU: {{ $item->kode_barang }}</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-100 mt-4 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[10px] text-slate-400 block">Harga Resmi:</span>
+                                    <span class="text-base font-black text-slate-900">
+                                        Rp {{ number_format($item->harga_jual, 0, ',', '.') }}
+                                    </span>
+                                    <span class="text-[10px] text-slate-500">/ {{ $item->satuan?->nama_satuan ?? 'pcs' }}</span>
+                                </div>
+
+                                <a href="https://wa.me/6282125198230?text={{ urlencode('Halo kasir warung (082125198230), saya ingin pesan ' . $item->nama_barang . ' apakah masih tersedia?') }}" target="_blank"
+                                   title="Pesan via WhatsApp (0821-2519-8230)"
+                                   class="p-2.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition shadow-xs border border-emerald-200 flex items-center justify-center">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </section>
+
     <!-- MATRIKS HAK AKSES SECTION (SESUAI TABEL 2.3 PROPOSAL) -->
     <section id="matriks-peran" class="py-20 bg-surface-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -594,6 +677,82 @@
         </div>
     </section>
 
+    <!-- WHATSAPP BUSINESS & CHATBOT SHOWCASE SECTION -->
+    <section class="py-16 bg-gradient-to-br from-emerald-900 via-navy-900 to-navy-950 text-white relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Fitur Baru UMKM &bull; WhatsApp Business Chatbot
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
+                        Layanan Pelanggan & Penagihan Cerdas via WhatsApp <span class="text-emerald-300">0821-2519-8230</span>
+                    </h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Kini warung sembako memiliki asisten virtual WhatsApp 24 jam! Konsumen dapat mengecek harga beras, minyak, dan stok sembako secara otomatis, serta menerima notifikasi pengingat pembayaran kasbon/utang dengan bahasa yang ramah dan profesional.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+                        <div class="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/10">
+                            <i data-lucide="bell" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>Pengingat Jatuh Tempo Piutang Otomatis</span>
+                        </div>
+                        <div class="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/10">
+                            <i data-lucide="package-search" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>Cek Stok & Harga Sembako Real-Time</span>
+                        </div>
+                        <div class="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/10">
+                            <i data-lucide="receipt" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>Struk Belanja Digital Ramah Kertas</span>
+                        </div>
+                        <div class="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/10">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>Bebas Biaya Meta Developer API</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 flex items-center gap-3">
+                        <a href="https://wa.me/6282125198230?text={{ urlencode('Halo Chatbot Warung, saya ingin cek stok beras!') }}" target="_blank"
+                           class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-lg shadow-emerald-950/40 transition hover:-translate-y-0.5 flex items-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Coba Chatbot di WhatsApp (0821-2519-8230)</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-navy-950 p-5 rounded-3xl border border-slate-700/80 shadow-2xl space-y-3 font-mono text-xs">
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                <span class="text-slate-300 font-bold">Simulasi Percakapan WA</span>
+                            </div>
+                            <span class="text-[10px] text-slate-500">wa.me/6282125198230</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div class="bg-emerald-900/60 p-2.5 rounded-xl rounded-tr-none text-emerald-100 text-right ml-12 border border-emerald-700/50">
+                                !stok beras
+                            </div>
+                            <div class="bg-slate-900 p-3 rounded-xl rounded-tl-none text-slate-200 mr-8 border border-slate-800 leading-relaxed whitespace-pre-line text-[11px]">
+📦 *HASIL CEK STOK WARUNG*
+• *Beras Ramos 5kg* : Rp 72.500 (🟢 Ready)
+• *Beras Cianjur 5kg*: Rp 75.000 (🟢 Ready)
+Ketik `!rekening` untuk bayar transfer.
+                            </div>
+                            <div class="bg-emerald-900/60 p-2.5 rounded-xl rounded-tr-none text-emerald-100 text-right ml-12 border border-emerald-700/50">
+                                !rekening
+                            </div>
+                            <div class="bg-slate-900 p-3 rounded-xl rounded-tl-none text-slate-200 mr-8 border border-slate-800 leading-relaxed text-[11px]">
+💳 *BCA*: 123-456-7890 a.n Ayu Rianti
+QRIS warung siap melayani pembayaran! 🙏
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- FOOTER -->
     <footer class="bg-navy-950 text-slate-400 text-xs py-10 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -610,6 +769,9 @@
             </div>
         </div>
     </footer>
+
+    <!-- FLOATING WHATSAPP CHATBOT WIDGET -->
+    @include('components.whatsapp-widget')
 
     <script>
         lucide.createIcons();
