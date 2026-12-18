@@ -183,4 +183,7 @@ async function startBot() {
     });
 }
 
-startBot();
+startBot().catch((err) => {
+    console.error('[❌ Gagal memulai Bot WhatsApp]:', err);
+    process.exit(1);
+});
