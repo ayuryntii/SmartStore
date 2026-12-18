@@ -77,13 +77,13 @@
             <div id="methodField"></div>
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kategori <span class="text-rose-500">*</span></label>
+                    <label for="nama_kategori" class="block text-xs font-bold text-slate-700 mb-1">Nama Kategori <span class="text-rose-500">*</span></label>
                     <input type="text" id="nama_kategori" name="nama_kategori" required
                         placeholder="Contoh: Bumbu Dapur"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi</label>
+                    <label for="deskripsi" class="block text-xs font-bold text-slate-700 mb-1">Deskripsi</label>
                     <textarea id="deskripsi" name="deskripsi" rows="3"
                         placeholder="Keterangan kategori..."
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"></textarea>

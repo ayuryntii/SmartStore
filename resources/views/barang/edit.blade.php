@@ -122,7 +122,7 @@
 
                 <!-- Info Stok Saat Ini -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 mb-1.5">Stok Saat Ini (Terkunci)</label>
+                    <p class="block text-xs font-bold text-slate-500 mb-1.5">Stok Saat Ini (Terkunci)</p>
                     <div class="px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800 flex justify-between items-center">
                         <span>{{ number_format($barang->stok_saat_ini, 0, ',', '.') }} {{ $barang->satuan?->singkatan }}</span>
                         <a href="{{ route('stok.penyesuaian') }}" class="text-[11px] text-brand-700 font-bold hover:underline">

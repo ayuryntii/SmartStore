@@ -28,20 +28,20 @@
         <form method="GET" action="{{ route('barang.index') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <!-- Search -->
             <div class="lg:col-span-2">
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Cari Nama / Kode Barang</label>
+                <label for="barang-search" class="block text-[11px] font-bold text-slate-500 mb-1">Cari Nama / Kode Barang</label>
                 <div class="relative">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                         <i data-lucide="search" class="w-4 h-4"></i>
                     </div>
-                    <input type="text" name="search" value="{{ $search }}" placeholder="Ketik nama atau kode internal..."
+                    <input id="barang-search" type="text" name="search" value="{{ $search }}" placeholder="Ketik nama atau kode internal..."
                         class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
                 </div>
             </div>
 
             <!-- Kategori Filter -->
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Kategori</label>
-                <select name="kategori_id" class="w-full py-2 px-3 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <label for="barang-kategori" class="block text-[11px] font-bold text-slate-500 mb-1">Kategori</label>
+                <select id="barang-kategori" name="kategori_id" class="w-full py-2 px-3 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
                     <option value="">Semua Kategori</option>
                     @foreach($kategoris as $kat)
                         <option value="{{ $kat->id }}" {{ $kategoriId == $kat->id ? 'selected' : '' }}>
@@ -53,8 +53,8 @@
 
             <!-- Status Stok Filter -->
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Status Stok</label>
-                <select name="status_stok" class="w-full py-2 px-3 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <label for="barang-status-stok" class="block text-[11px] font-bold text-slate-500 mb-1">Status Stok</label>
+                <select id="barang-status-stok" name="status_stok" class="w-full py-2 px-3 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
                     <option value="">Semua Status Stok</option>
                     <option value="aman" {{ $statusStok === 'aman' ? 'selected' : '' }}>Aman (&gt; Min)</option>
                     <option value="menipis" {{ $statusStok === 'menipis' ? 'selected' : '' }}>Menipis (&le; Min)</option>

@@ -17,7 +17,8 @@
     <!-- Search -->
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm max-w-md">
         <form method="GET" action="{{ route('pemasok.index') }}" class="flex gap-2">
-            <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, telp, email..."
+            <label for="pemasok-search" class="sr-only">Cari Pemasok</label>
+            <input id="pemasok-search" type="text" name="search" value="{{ $search }}" placeholder="Cari nama, telp, email..."
                 class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
             <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800">
                 Cari

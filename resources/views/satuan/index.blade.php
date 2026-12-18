@@ -79,13 +79,13 @@
             <div id="methodField"></div>
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Satuan <span class="text-rose-500">*</span></label>
+                    <label for="nama_satuan" class="block text-xs font-bold text-slate-700 mb-1">Nama Satuan <span class="text-rose-500">*</span></label>
                     <input type="text" id="nama_satuan" name="nama_satuan" required
                         placeholder="Contoh: Kilogram"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Singkatan <span class="text-rose-500">*</span></label>
+                    <label for="singkatan" class="block text-xs font-bold text-slate-700 mb-1">Singkatan <span class="text-rose-500">*</span></label>
                     <input type="text" id="singkatan" name="singkatan" required
                         placeholder="Contoh: kg"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-brand-600">
