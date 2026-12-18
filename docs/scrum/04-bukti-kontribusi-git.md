@@ -7,7 +7,7 @@ Dokumen ini merangkum bukti teknis kontribusi individu pada repositori **[ayuryn
 ## 1. Identitas Kontributor Git
 
 - **Nama Author:** `Ayu Rianti`
-- **Email Author:** `ayuu.riantii25@gmail.com`
+- **Email Author:** `92289840+ayuryntii@users.noreply.github.com`
 - **Akun GitHub:** `ayuryntii`
 - **Branch Utama:** `main`
 
@@ -16,7 +16,7 @@ Dokumen ini merangkum bukti teknis kontribusi individu pada repositori **[ayuryn
 ## 2. Kronologi & Daftar Commit Kontribusi (45 Commit)
 
 ### A. Pembangunan Fitur Inti Aplikasi (18 November 2026)
-- `7b01248` — `first commit`
+- `9e2b251` — `first commit`
 - `chore(laravel): initialize Laravel framework, Vite, Tailwind config, and runtime directories`
 - `feat(database): add relational SQL schema (bawara.sql), factories, and role seeders`
 - `style(theme): configure earthy sage, ivory cream, and forest olive UI shell and brand assets`

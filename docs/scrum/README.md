@@ -3,7 +3,7 @@
 **Mata Kuliah:** Proyek Capstone / Rekayasa Perangkat Lunak (Metode Scrum)  
 **Institusi:** Universitas Muhammadiyah Cirebon (UMC) — TI23B  
 **Repositori:** [ayuryntii/SmartStore](https://github.com/ayuryntii/SmartStore)  
-**Kontributor Utama (Pengembang Full-Stack):** Ayu Rianti (`ayuu.riantii25@gmail.com`)  
+**Kontributor Utama (Pengembang Full-Stack):** Ayu Rianti (`92289840+ayuryntii@users.noreply.github.com`)  
 
 ---
 
