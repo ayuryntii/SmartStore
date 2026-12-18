@@ -97,6 +97,13 @@
         <div class="kpi-card">
             <h3 style="margin: 0 0 10px 0; color: #065f46; font-size: 12px;">RINGKASAN KEUANGAN OPERASIONAL</h3>
             <table>
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 70%; text-align: left;">Komponen Keuangan</th>
+                        <th scope="col" class="text-right">Nominal</th>
+                    </tr>
+                </thead>
+                <tbody>
                 <tr>
                     <td style="width: 70%;">Total Penjualan Kotor</td>
                     <td class="text-right font-bold">Rp {{ number_format($data['total_penjualan_kotor'], 0, ',', '.') }}</td>
@@ -133,6 +140,7 @@
                     <td class="font-bold">ARUS KAS BERSIH</td>
                     <td class="text-right font-bold" style="font-size: 12px;">Rp {{ number_format($data['arus_kas_bersih'], 0, ',', '.') }}</td>
                 </tr>
+                </tbody>
             </table>
         </div>
 
