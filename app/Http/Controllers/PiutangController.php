@@ -104,7 +104,7 @@ class PiutangController extends Controller
                 (float) $validated['jumlah_bayar'],
                 $validated['metode_pembayaran'],
                 $validated['tanggal_pembayaran'],
-                $validated['catatan']
+                $validated['catatan'] ?? null
             );
 
             return back()->with('success', 'Pembayaran utang berhasil dicatat!');
@@ -126,7 +126,7 @@ class PiutangController extends Controller
                 $pelanggan->id,
                 (float) $validated['jumlah_bayar'],
                 $validated['metode_pembayaran'],
-                $validated['catatan']
+                $validated['catatan'] ?? null
             );
 
             return back()->with('success', "Pelunasan utang pelanggan {$pelanggan->nama_pelanggan} berhasil dicatat!");
