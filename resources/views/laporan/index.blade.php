@@ -34,8 +34,8 @@
         <!-- Filter Form -->
         <form action="{{ route('laporan.index') }}" method="GET" class="mt-6 pt-6 border-t border-gray-100 grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-3">
             <div class="md:col-span-2">
-                <label class="block text-xs font-semibold text-gray-600 mb-1">Pilih Jenis Laporan (15 Jenis)</label>
-                <select name="jenis" onchange="this.form.submit()" class="w-full text-xs rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500 font-medium">
+                <label for="laporan-jenis" class="block text-xs font-semibold text-gray-600 mb-1">Pilih Jenis Laporan (15 Jenis)</label>
+                <select id="laporan-jenis" name="jenis" onchange="this.form.submit()" class="w-full text-xs rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500 font-medium">
                     <optgroup label="Laporan Stok & Master Barang">
                         <option value="barang" {{ $jenis == 'barang' ? 'selected' : '' }}>1. Laporan Data Barang</option>
                         <option value="stok_saat_ini" {{ $jenis == 'stok_saat_ini' ? 'selected' : '' }}>2. Laporan Stok Saat Ini</option>
@@ -63,19 +63,19 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">Dari Tanggal</label>
-                <input type="date" name="start_date" value="{{ $startDate }}" class="w-full text-xs rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500">
+                <label for="laporan-start-date" class="block text-xs font-semibold text-gray-600 mb-1">Dari Tanggal</label>
+                <input id="laporan-start-date" type="date" name="start_date" value="{{ $startDate }}" class="w-full text-xs rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">Sampai Tanggal</label>
-                <input type="date" name="end_date" value="{{ $endDate }}" class="w-full text-xs rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500">
+                <label for="laporan-end-date" class="block text-xs font-semibold text-gray-600 mb-1">Sampai Tanggal</label>
+                <input id="laporan-end-date" type="date" name="end_date" value="{{ $endDate }}" class="w-full text-xs rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500">
             </div>
 
             @if(in_array($jenis, ['barang', 'stok_saat_ini', 'stok_minimum', 'barang_habis']))
             <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">Filter Kategori</label>
-                <select name="kategori_id" class="w-full text-xs rounded-lg border-gray-300">
+                <label for="laporan-kategori" class="block text-xs font-semibold text-gray-600 mb-1">Filter Kategori</label>
+                <select id="laporan-kategori" name="kategori_id" class="w-full text-xs rounded-lg border-gray-300">
                     <option value="">Semua Kategori</option>
                     @foreach($kategoris as $k)
                         <option value="{{ $k->id }}" {{ $kategoriId == $k->id ? 'selected' : '' }}>{{ $k->nama_kategori }}</option>
@@ -86,8 +86,8 @@
 
             @if(in_array($jenis, ['penjualan', 'piutang_pelanggan', 'pembayaran_utang']))
             <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">Filter Pelanggan</label>
-                <select name="pelanggan_id" class="w-full text-xs rounded-lg border-gray-300">
+                <label for="laporan-pelanggan" class="block text-xs font-semibold text-gray-600 mb-1">Filter Pelanggan</label>
+                <select id="laporan-pelanggan" name="pelanggan_id" class="w-full text-xs rounded-lg border-gray-300">
                     <option value="">Semua Pelanggan</option>
                     @foreach($pelanggans as $p)
                         <option value="{{ $p->id }}" {{ $pelangganId == $p->id ? 'selected' : '' }}>{{ $p->nama_pelanggan }}</option>
@@ -98,8 +98,8 @@
 
             @if($jenis == 'pembelian')
             <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">Filter Pemasok</label>
-                <select name="pemasok_id" class="w-full text-xs rounded-lg border-gray-300">
+                <label for="laporan-pemasok" class="block text-xs font-semibold text-gray-600 mb-1">Filter Pemasok</label>
+                <select id="laporan-pemasok" name="pemasok_id" class="w-full text-xs rounded-lg border-gray-300">
                     <option value="">Semua Pemasok</option>
                     @foreach($pemasoks as $sup)
                         <option value="{{ $sup->id }}" {{ $pemasokId == $sup->id ? 'selected' : '' }}>{{ $sup->nama_pemasok }}</option>

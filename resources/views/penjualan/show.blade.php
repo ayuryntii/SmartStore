@@ -177,15 +177,15 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Pembayaran (Rp) <span class="text-rose-500">*</span></label>
-                    <input type="number" name="jumlah_bayar" required min="1" max="{{ $penjualan->sisa_tagihan }}"
+                    <label for="show-jumlah-bayar" class="block text-xs font-bold text-slate-700 mb-1">Jumlah Pembayaran (Rp) <span class="text-rose-500">*</span></label>
+                    <input id="show-jumlah-bayar" type="number" name="jumlah_bayar" required min="1" max="{{ $penjualan->sisa_tagihan }}"
                         value="{{ $penjualan->sisa_tagihan }}"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-brand-600">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
-                    <select name="metode_pembayaran" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900">
+                    <label for="show-metode-pembayaran" class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
+                    <select id="show-metode-pembayaran" name="metode_pembayaran" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900">
                         <option value="tunai">Tunai</option>
                         <option value="transfer">Transfer Bank</option>
                         <option value="qris">QRIS</option>
@@ -194,14 +194,14 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Pembayaran</label>
-                    <input type="datetime-local" name="tanggal_pembayaran" value="{{ date('Y-m-d\TH:i') }}" required
+                    <label for="show-tanggal-pembayaran" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Pembayaran</label>
+                    <input id="show-tanggal-pembayaran" type="datetime-local" name="tanggal_pembayaran" value="{{ date('Y-m-d\TH:i') }}" required
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Catatan</label>
-                    <textarea name="catatan" rows="2" placeholder="Catatan pembayaran..."
+                    <label for="show-catatan-pembayaran" class="block text-xs font-bold text-slate-700 mb-1">Catatan</label>
+                    <textarea id="show-catatan-pembayaran" name="catatan" rows="2" placeholder="Catatan pembayaran..."
                         class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900"></textarea>
                 </div>
             </div>
@@ -222,8 +222,8 @@
         <form action="{{ route('penjualan.cancel', $penjualan->id) }}" method="POST">
             @csrf
             <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Alasan Pembatalan <span class="text-rose-500">*</span></label>
-                <textarea name="alasan" rows="3" required placeholder="Contoh: Kesalahan input kasir / pelanggan membatalkan pesanan"
+                <label for="show-alasan-pembatalan" class="block text-xs font-bold text-slate-700 mb-1">Alasan Pembatalan <span class="text-rose-500">*</span></label>
+                <textarea id="show-alasan-pembatalan" name="alasan" rows="3" required placeholder="Contoh: Kesalahan input kasir / pelanggan membatalkan pesanan"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:ring-2 focus:ring-rose-600"></textarea>
             </div>
             <div class="flex items-center justify-end gap-2 mt-5">

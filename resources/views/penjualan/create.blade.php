@@ -26,6 +26,7 @@
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                         <div class="sm:col-span-3">
+                            <label for="selectBarang" class="sr-only">Cari atau Pilih Barang</label>
                             <select id="selectBarang" x-model="selectedBarangId" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600">
                                 <option value="">-- Cari / Pilih Barang (Nama / Kode) --</option>
                                 <template x-for="item in availableItems" :key="item.id">
@@ -80,10 +81,13 @@
                                             Rp <span x-text="Number(item.harga_jual).toLocaleString('id-ID')"></span>
                                         </td>
                                         <td class="py-3 px-4 text-center">
-                                            <input type="number" step="0.001" min="0.001" :max="item.stok_saat_ini"
-                                                :name="`items[${index}][jumlah]`"
-                                                x-model.number="item.jumlah"
-                                                class="w-20 px-2 py-1 rounded-lg border border-slate-300 text-center font-bold text-xs focus:ring-1 focus:ring-brand-600">
+                                            <label class="inline-block">
+                                                <span class="sr-only">Kuantitas Barang</span>
+                                                <input type="number" step="0.001" min="0.001" :max="item.stok_saat_ini"
+                                                    :name="`items[${index}][jumlah]`"
+                                                    x-model.number="item.jumlah"
+                                                    class="w-20 px-2 py-1 rounded-lg border border-slate-300 text-center font-bold text-xs focus:ring-1 focus:ring-brand-600">
+                                            </label>
                                             <span class="text-[10px] text-slate-400 block mt-0.5" x-text="item.satuan?.singkatan || 'pcs'"></span>
                                         </td>
                                         <td class="py-3 px-4 text-right font-extrabold text-slate-900">
@@ -119,7 +123,7 @@
 
                     <!-- PILIH CARA PEMBAYARAN: TUNAI ATAU UTANG -->
                     <div class="space-y-1.5 p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                        <label class="block font-bold text-slate-800 text-xs">Pilih Pembayaran: Tunai atau Utang <span class="text-rose-500">*</span></label>
+                        <p class="block font-bold text-slate-800 text-xs">Pilih Pembayaran: Tunai atau Utang <span class="text-rose-500">*</span></p>
                         <div class="grid grid-cols-2 gap-2">
                             <button type="button" @click="setTipePembayaran('tunai')"
                                 :class="tipePembayaran === 'tunai' ? 'bg-[#76944C] text-white border-[#76944C] shadow-md font-black' : 'bg-[#FFFDF8] text-slate-700 border-slate-300 hover:bg-slate-100 font-semibold'"
@@ -139,23 +143,23 @@
                     <!-- Nomor Faktur & Tanggal -->
                     <div class="grid grid-cols-2 gap-3 text-xs">
                         <div>
-                            <label class="block font-bold text-slate-600 mb-1">No Faktur</label>
-                            <input type="text" name="nomor_faktur" value="{{ $suggestedInvoice }}" required
+                            <label for="pos-nomor-faktur" class="block font-bold text-slate-600 mb-1">No Faktur</label>
+                            <input id="pos-nomor-faktur" type="text" name="nomor_faktur" value="{{ $suggestedInvoice }}" required
                                 class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 font-mono font-bold text-slate-800 text-xs">
                         </div>
                         <div>
-                            <label class="block font-bold text-slate-600 mb-1">Tanggal</label>
-                            <input type="datetime-local" name="tanggal_penjualan" value="{{ date('Y-m-d\TH:i') }}" required
+                            <label for="pos-tanggal" class="block font-bold text-slate-600 mb-1">Tanggal</label>
+                            <input id="pos-tanggal" type="datetime-local" name="tanggal_penjualan" value="{{ date('Y-m-d\TH:i') }}" required
                                 class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-slate-800 text-xs">
                         </div>
                     </div>
 
                     <!-- Pilih Pelanggan -->
                     <div>
-                        <label class="block font-bold text-slate-700 text-xs mb-1">
+                        <label for="pos-pelanggan" class="block font-bold text-slate-700 text-xs mb-1">
                             Pelanggan <span class="text-rose-500 font-bold" x-show="tipePembayaran === 'utang' || sisaTagihan > 0">*(Wajib untuk Transaksi Utang)</span>
                         </label>
-                        <select name="pelanggan_id" x-model="pelangganId" :required="tipePembayaran === 'utang'"
+                        <select id="pos-pelanggan" name="pelanggan_id" x-model="pelangganId" :required="tipePembayaran === 'utang'"
                             class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 focus:ring-2 focus:ring-brand-600"
                             :class="tipePembayaran === 'utang' && !pelangganId ? 'border-amber-400 ring-1 ring-amber-300' : ''">
                             <option value="">-- Pilih Pelanggan (Umum / Tetap) --</option>
@@ -175,8 +179,8 @@
                             <span>Ketentuan Transaksi Utang / Tempo</span>
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-amber-900 mb-1">Batas Tanggal Jatuh Tempo Pembayaran</label>
-                            <input type="date" name="tanggal_jatuh_tempo" value="{{ date('Y-m-d', strtotime('+7 days')) }}"
+                            <label for="pos-jatuh-tempo" class="block text-[11px] font-bold text-amber-900 mb-1">Batas Tanggal Jatuh Tempo Pembayaran</label>
+                            <input id="pos-jatuh-tempo" type="date" name="tanggal_jatuh_tempo" value="{{ date('Y-m-d', strtotime('+7 days')) }}"
                                 class="w-full px-2.5 py-1.5 rounded-xl border border-amber-300 text-xs text-slate-900 bg-white">
                         </div>
                     </div>
@@ -188,8 +192,8 @@
                             <span class="font-bold text-slate-800">Rp <span x-text="Number(subtotal).toLocaleString('id-ID')"></span></span>
                         </div>
                         <div class="flex items-center justify-between text-slate-500">
-                            <span>Potongan / Diskon (Rp):</span>
-                            <input type="number" min="0" step="100" name="diskon" x-model.number="diskon"
+                            <label for="pos-diskon">Potongan / Diskon (Rp):</label>
+                            <input id="pos-diskon" type="number" min="0" step="100" name="diskon" x-model.number="diskon"
                                 class="w-28 px-2 py-1 rounded-lg border border-slate-300 text-right font-bold text-xs">
                         </div>
                         <div class="flex justify-between items-center pt-2 border-t border-slate-100">
@@ -201,8 +205,8 @@
                     <!-- Bagian Pembayaran -->
                     <div class="pt-3 border-t border-slate-100 space-y-3">
                         <div>
-                            <label class="block font-bold text-slate-700 text-xs mb-1">Metode Pembayaran</label>
-                            <select name="metode_pembayaran" x-model="metodePembayaran" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900">
+                            <label for="pos-metode-pembayaran" class="block font-bold text-slate-700 text-xs mb-1">Metode Pembayaran</label>
+                            <select id="pos-metode-pembayaran" name="metode_pembayaran" x-model="metodePembayaran" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900">
                                 <option value="tunai">Tunai / Uang Pas</option>
                                 <option value="transfer">Transfer Bank</option>
                                 <option value="qris">QRIS</option>
@@ -211,8 +215,8 @@
                         </div>
 
                         <div>
-                            <label class="block font-bold text-slate-700 text-xs mb-1" x-text="tipePembayaran === 'tunai' ? 'Jumlah Uang Tunai Diterima (Rp)' : 'Uang Muka / DP Sekarang (Rp, opsional)'"></label>
-                            <input type="number" min="0" step="100" name="jumlah_bayar" x-model.number="jumlahBayar"
+                            <label for="pos-jumlah-bayar" class="block font-bold text-slate-700 text-xs mb-1" x-text="tipePembayaran === 'tunai' ? 'Jumlah Uang Tunai Diterima (Rp)' : 'Uang Muka / DP Sekarang (Rp, opsional)'">Jumlah Pembayaran (Rp)</label>
+                            <input id="pos-jumlah-bayar" type="number" min="0" step="100" name="jumlah_bayar" x-model.number="jumlahBayar"
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-black text-slate-900 focus:ring-2 focus:ring-brand-600">
                         </div>
 
@@ -255,8 +259,8 @@
 
                         <!-- Status Transaksi -->
                         <div>
-                            <label class="block font-bold text-slate-700 text-xs mb-1">Status Transaksi</label>
-                            <select name="status_penjualan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900">
+                            <label for="pos-status-penjualan" class="block font-bold text-slate-700 text-xs mb-1">Status Transaksi</label>
+                            <select id="pos-status-penjualan" name="status_penjualan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900">
                                 <option value="selesai" selected>Selesai (Langsung Kurangi Stok)</option>
                                 <option value="draf">Draf (Simpan Draf Saja)</option>
                             </select>
@@ -264,8 +268,8 @@
 
                         <!-- Catatan -->
                         <div>
-                            <label class="block font-bold text-slate-700 text-xs mb-1">Catatan Tambahan</label>
-                            <textarea name="catatan" rows="2" placeholder="Catatan transaksi..."
+                            <label for="pos-catatan" class="block font-bold text-slate-700 text-xs mb-1">Catatan Tambahan</label>
+                            <textarea id="pos-catatan" name="catatan" rows="2" placeholder="Catatan transaksi..."
                                 class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs text-slate-900"></textarea>
                         </div>
 

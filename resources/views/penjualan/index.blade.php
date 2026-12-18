@@ -18,23 +18,23 @@
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
         <form method="GET" action="{{ route('penjualan.index') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Cari No Faktur</label>
-                <input type="text" name="search" value="{{ $search }}" placeholder="PJ-..."
+                <label for="penjualan-search" class="block text-[11px] font-bold text-slate-500 mb-1">Cari No Faktur</label>
+                <input id="penjualan-search" type="text" name="search" value="{{ $search }}" placeholder="PJ-..."
                     class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Dari Tanggal</label>
-                <input type="date" name="start_date" value="{{ $startDate }}"
+                <label for="penjualan-start-date" class="block text-[11px] font-bold text-slate-500 mb-1">Dari Tanggal</label>
+                <input id="penjualan-start-date" type="date" name="start_date" value="{{ $startDate }}"
                     class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Sampai Tanggal</label>
-                <input type="date" name="end_date" value="{{ $endDate }}"
+                <label for="penjualan-end-date" class="block text-[11px] font-bold text-slate-500 mb-1">Sampai Tanggal</label>
+                <input id="penjualan-end-date" type="date" name="end_date" value="{{ $endDate }}"
                     class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Pelanggan</label>
-                <select name="pelanggan_id" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <label for="penjualan-pelanggan" class="block text-[11px] font-bold text-slate-500 mb-1">Pelanggan</label>
+                <select id="penjualan-pelanggan" name="pelanggan_id" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
                     <option value="">Semua Pelanggan</option>
                     @foreach($pelanggans as $p)
                         <option value="{{ $p->id }}" {{ $pelangganId == $p->id ? 'selected' : '' }}>

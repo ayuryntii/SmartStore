@@ -120,16 +120,16 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Nominal Pembayaran (Rp) <span class="text-rose-500">*</span></label>
-                    <input type="number" name="jumlah_bayar" required min="1" max="{{ $totalUtang }}"
+                    <label for="pelunasan-jumlah-bayar" class="block text-xs font-bold text-slate-700 mb-1">Nominal Pembayaran (Rp) <span class="text-rose-500">*</span></label>
+                    <input id="pelunasan-jumlah-bayar" type="number" name="jumlah_bayar" required min="1" max="{{ $totalUtang }}"
                         value="{{ $totalUtang }}"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-brand-600">
                     <p class="mt-1 text-[11px] text-slate-400">*Sistem akan mengalokasikan pembayaran ke faktur tertua terlebih dahulu.</p>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
-                    <select name="metode_pembayaran" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900">
+                    <label for="pelunasan-metode" class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
+                    <select id="pelunasan-metode" name="metode_pembayaran" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900">
                         <option value="tunai">Tunai</option>
                         <option value="transfer">Transfer Bank</option>
                         <option value="qris">QRIS</option>
@@ -138,8 +138,8 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan</label>
-                    <textarea name="catatan" rows="2" placeholder="Catatan pelunasan..."
+                    <label for="pelunasan-catatan" class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan</label>
+                    <textarea id="pelunasan-catatan" name="catatan" rows="2" placeholder="Catatan pelunasan..."
                         class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900"></textarea>
                 </div>
             </div>

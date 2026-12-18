@@ -18,13 +18,13 @@
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
         <form method="GET" action="{{ route('pembelian.index') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Cari No Faktur</label>
-                <input type="text" name="search" value="{{ $search }}" placeholder="PB-..."
+                <label for="pembelian-search" class="block text-[11px] font-bold text-slate-500 mb-1">Cari No Faktur</label>
+                <input id="pembelian-search" type="text" name="search" value="{{ $search }}" placeholder="PB-..."
                     class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Pemasok</label>
-                <select name="pemasok_id" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
+                <label for="pembelian-pemasok" class="block text-[11px] font-bold text-slate-500 mb-1">Pemasok</label>
+                <select id="pembelian-pemasok" name="pemasok_id" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
                     <option value="">Semua Pemasok</option>
                     @foreach($pemasoks as $p)
                         <option value="{{ $p->id }}" {{ $pemasokId == $p->id ? 'selected' : '' }}>{{ $p->nama_pemasok }}</option>
@@ -32,8 +32,8 @@
                 </select>
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Status</label>
-                <select name="status_pembelian" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
+                <label for="pembelian-status" class="block text-[11px] font-bold text-slate-500 mb-1">Status</label>
+                <select id="pembelian-status" name="status_pembelian" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
                     <option value="">Semua Status</option>
                     <option value="diterima" {{ $statusPembelian === 'diterima' ? 'selected' : '' }}>Diterima (Stok Masuk)</option>
                     <option value="draf" {{ $statusPembelian === 'draf' ? 'selected' : '' }}>Draf (Menunggu)</option>
@@ -41,8 +41,8 @@
                 </select>
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Dari Tanggal</label>
-                <input type="date" name="start_date" value="{{ $startDate }}"
+                <label for="pembelian-start-date" class="block text-[11px] font-bold text-slate-500 mb-1">Dari Tanggal</label>
+                <input id="pembelian-start-date" type="date" name="start_date" value="{{ $startDate }}"
                     class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
             </div>
             <div class="flex items-end gap-2">

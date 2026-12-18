@@ -37,8 +37,8 @@
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
         <form method="GET" action="{{ route('piutang.index') }}" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Pilih Pelanggan</label>
-                <select name="pelanggan_id" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <label for="piutang-pelanggan" class="block text-[11px] font-bold text-slate-500 mb-1">Pilih Pelanggan</label>
+                <select id="piutang-pelanggan" name="pelanggan_id" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
                     <option value="">Semua Pelanggan</option>
                     @foreach($pelanggans as $p)
                         <option value="{{ $p->id }}" {{ $pelangganId == $p->id ? 'selected' : '' }}>{{ $p->nama_pelanggan }}</option>
@@ -46,8 +46,8 @@
                 </select>
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Status Pembayaran</label>
-                <select name="status_pembayaran" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <label for="piutang-status" class="block text-[11px] font-bold text-slate-500 mb-1">Status Pembayaran</label>
+                <select id="piutang-status" name="status_pembayaran" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
                     <option value="">Semua Status</option>
                     <option value="belum_dibayar" {{ $statusFilter === 'belum_dibayar' ? 'selected' : '' }}>Belum Dibayar Sama Sekali</option>
                     <option value="dibayar_sebagian" {{ $statusFilter === 'dibayar_sebagian' ? 'selected' : '' }}>Dibayar Sebagian (Cicilan)</option>
@@ -191,14 +191,14 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Bayar (Rp) <span class="text-rose-500">*</span></label>
+                    <label for="bayarJumlah" class="block text-xs font-bold text-slate-700 mb-1">Jumlah Bayar (Rp) <span class="text-rose-500">*</span></label>
                     <input type="number" id="bayarJumlah" name="jumlah_bayar" required min="1"
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-brand-600">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
-                    <select name="metode_pembayaran" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900">
+                    <label for="bayarMetode" class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
+                    <select id="bayarMetode" name="metode_pembayaran" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900">
                         <option value="tunai">Tunai</option>
                         <option value="transfer">Transfer Bank</option>
                         <option value="qris">QRIS</option>
@@ -207,14 +207,14 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Pembayaran</label>
-                    <input type="datetime-local" name="tanggal_pembayaran" value="{{ date('Y-m-d\TH:i') }}" required
+                    <label for="bayarTanggal" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Pembayaran</label>
+                    <input id="bayarTanggal" type="datetime-local" name="tanggal_pembayaran" value="{{ date('Y-m-d\TH:i') }}" required
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Catatan</label>
-                    <textarea name="catatan" rows="2" placeholder="Catatan pembayaran..."
+                    <label for="bayarCatatan" class="block text-xs font-bold text-slate-700 mb-1">Catatan</label>
+                    <textarea id="bayarCatatan" name="catatan" rows="2" placeholder="Catatan pembayaran..."
                         class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900"></textarea>
                 </div>
             </div>
