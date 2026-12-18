@@ -21,20 +21,20 @@
         <!-- Filter Form -->
         <form action="{{ route('aktivitas.index') }}" method="GET" class="mt-6 pt-6 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
             <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">Dari Tanggal</label>
-                <input type="date" name="start_date" value="{{ $startDate }}"
+                <label for="aktivitas-start-date" class="block text-xs font-semibold text-gray-600 mb-1">Dari Tanggal</label>
+                <input id="aktivitas-start-date" type="date" name="start_date" value="{{ $startDate }}"
                        class="w-full text-xs rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">Sampai Tanggal</label>
-                <input type="date" name="end_date" value="{{ $endDate }}"
+                <label for="aktivitas-end-date" class="block text-xs font-semibold text-gray-600 mb-1">Sampai Tanggal</label>
+                <input id="aktivitas-end-date" type="date" name="end_date" value="{{ $endDate }}"
                        class="w-full text-xs rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">Filter Operator</label>
-                <select name="pengguna_id" class="w-full text-xs rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500">
+                <label for="aktivitas-pengguna" class="block text-xs font-semibold text-gray-600 mb-1">Filter Operator</label>
+                <select id="aktivitas-pengguna" name="pengguna_id" class="w-full text-xs rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500">
                     <option value="">Semua Operator</option>
                     @foreach($penggunas as $p)
                         <option value="{{ $p->id }}" {{ $penggunaId == $p->id ? 'selected' : '' }}>
@@ -45,8 +45,8 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">Jenis Aksi</label>
-                <input type="text" name="aksi" value="{{ $aksi }}" placeholder="cth: penjualan, stok..."
+                <label for="aktivitas-aksi" class="block text-xs font-semibold text-gray-600 mb-1">Jenis Aksi</label>
+                <input id="aktivitas-aksi" type="text" name="aksi" value="{{ $aksi }}" placeholder="cth: penjualan, stok..."
                        class="w-full text-xs rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500">
             </div>
 

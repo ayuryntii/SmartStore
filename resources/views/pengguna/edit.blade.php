@@ -21,8 +21,8 @@
             @method('PUT')
 
             <div>
-                <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Lengkap <span class="text-rose-500">*</span></label>
-                <input type="text" name="nama" value="{{ old('nama', $pengguna->nama) }}" required
+                <label for="pengguna-edit-nama" class="block text-xs font-semibold text-gray-700 mb-1">Nama Lengkap <span class="text-rose-500">*</span></label>
+                <input id="pengguna-edit-nama" type="text" name="nama" value="{{ old('nama', $pengguna->nama) }}" required
                        class="w-full text-sm rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500 @error('nama') border-rose-500 @enderror">
                 @error('nama')
                     <p class="text-xs text-rose-500 mt-1">{{ $message }}</p>
@@ -30,8 +30,8 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-gray-700 mb-1">Alamat Email <span class="text-rose-500">*</span></label>
-                <input type="email" name="email" value="{{ old('email', $pengguna->email) }}" required
+                <label for="pengguna-edit-email" class="block text-xs font-semibold text-gray-700 mb-1">Alamat Email <span class="text-rose-500">*</span></label>
+                <input id="pengguna-edit-email" type="email" name="email" value="{{ old('email', $pengguna->email) }}" required
                        class="w-full text-sm rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500 @error('email') border-rose-500 @enderror">
                 @error('email')
                     <p class="text-xs text-rose-500 mt-1">{{ $message }}</p>
@@ -39,8 +39,8 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-gray-700 mb-1">Kata Sandi Baru (Kosongkan jika tidak ingin mengubah)</label>
-                <input type="password" name="kata_sandi" placeholder="Masukkan kata sandi baru jika ingin diubah"
+                <label for="pengguna-edit-password" class="block text-xs font-semibold text-gray-700 mb-1">Kata Sandi Baru (Kosongkan jika tidak ingin mengubah)</label>
+                <input id="pengguna-edit-password" type="password" name="kata_sandi" placeholder="Masukkan kata sandi baru jika ingin diubah"
                        class="w-full text-sm rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500 @error('kata_sandi') border-rose-500 @enderror">
                 @error('kata_sandi')
                     <p class="text-xs text-rose-500 mt-1">{{ $message }}</p>
@@ -48,7 +48,7 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-gray-700 mb-1">Peran Akses (Role) <span class="text-rose-500">*</span></label>
+                <p class="block text-xs font-semibold text-gray-700 mb-1">Peran Akses (Role) <span class="text-rose-500">*</span></p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label class="relative flex flex-col p-4 border rounded-xl cursor-pointer hover:border-emerald-500 transition-colors has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50">
                         <input type="radio" name="peran" value="admin" class="sr-only" {{ old('peran', $pengguna->peran) === 'admin' ? 'checked' : '' }}>

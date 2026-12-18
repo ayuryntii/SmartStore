@@ -28,14 +28,16 @@
         <!-- Filter -->
         <form action="{{ route('pengguna.index') }}" method="GET" class="mt-6 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-3">
             <div class="flex-1 min-w-[200px]">
+                <label for="pengguna-search" class="sr-only">Cari Nama atau Email Pengguna</label>
                 <div class="relative">
                     <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-3"></i>
-                    <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama atau email..."
+                    <input id="pengguna-search" type="text" name="search" value="{{ $search }}" placeholder="Cari nama atau email..."
                            class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500">
                 </div>
             </div>
             <div>
-                <select name="peran" class="text-sm rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500">
+                <label for="pengguna-peran" class="sr-only">Filter Peran Pengguna</label>
+                <select id="pengguna-peran" name="peran" class="text-sm rounded-lg border-gray-300 focus:border-emerald-500 focus:ring-emerald-500">
                     <option value="">Semua Peran</option>
                     <option value="admin" {{ $peran == 'admin' ? 'selected' : '' }}>Admin</option>
                     <option value="kasir" {{ $peran == 'kasir' ? 'selected' : '' }}>Kasir</option>
