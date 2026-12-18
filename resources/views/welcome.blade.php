@@ -433,8 +433,9 @@
                 <!-- Live Search Box -->
                 <div class="w-full md:w-80">
                     <div class="relative">
+                        <label for="katalog-search-input" class="sr-only">Cari Katalog Sembako</label>
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" x-model="searchQuery" placeholder="Cari beras, minyak, mie..." 
+                        <input id="katalog-search-input" type="text" x-model="searchQuery" placeholder="Cari beras, minyak, mie..." 
                                class="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-brand-600 bg-slate-50">
                     </div>
                 </div>

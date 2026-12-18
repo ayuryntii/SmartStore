@@ -150,6 +150,7 @@ Halo! Saya asisten virtual toko. Silakan ketik perintah cepat untuk mendapatkan 
 
             <!-- Chat Input Bar -->
             <div class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+                <label for="chatInput" class="sr-only">Pesan Perintah Chatbot</label>
                 <input type="text" id="chatInput" placeholder="Ketik perintah (contoh: !stok beras atau !menu)..." 
                        class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                        onkeydown="if(event.key === 'Enter') handleSendButton()">
@@ -212,7 +213,7 @@ Halo! Saya asisten virtual toko. Silakan ketik perintah cepat untuk mendapatkan 
 
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Faktur Piutang Pelanggan</label>
+                        <label for="selectFakturTagihan" class="block text-xs font-bold text-slate-700 mb-1">Pilih Faktur Piutang Pelanggan</label>
                         <select id="selectFakturTagihan" onchange="generateTagihanMessage()" 
                                 class="w-full text-xs p-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             <option value="">-- Pilih Faktur Pelanggan --</option>
@@ -233,19 +234,19 @@ Halo! Saya asisten virtual toko. Silakan ketik perintah cepat untuk mendapatkan 
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-500 mb-1">Nomor WhatsApp Tujuan</label>
+                            <label for="targetPhoneTagihan" class="block text-[11px] font-bold text-slate-500 mb-1">Nomor WhatsApp Tujuan</label>
                             <input type="text" id="targetPhoneTagihan" placeholder="08xxxxxxxxxx" 
                                    class="w-full p-2.5 rounded-xl border border-slate-300 font-mono text-xs">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-500 mb-1">Rekening Transfer Warung</label>
+                            <label for="rekeningInfo" class="block text-[11px] font-bold text-slate-500 mb-1">Rekening Transfer Warung</label>
                             <input type="text" id="rekeningInfo" value="BCA 123-456-7890 a.n Ayu Rianti" 
                                    class="w-full p-2.5 rounded-xl border border-slate-300 text-xs">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Pratinjau Pesan WhatsApp Siap Kirim</label>
+                        <label for="previewPesanTagihan" class="block text-xs font-bold text-slate-700 mb-1">Pratinjau Pesan WhatsApp Siap Kirim</label>
                         <textarea id="previewPesanTagihan" rows="9" 
                                   class="w-full text-xs p-3.5 rounded-2xl border border-slate-300 font-mono bg-slate-50 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"
                                   placeholder="Pilih faktur pelanggan di atas untuk memunculkan teks pesan tagihan otomatis..."></textarea>
@@ -278,7 +279,7 @@ Halo! Saya asisten virtual toko. Silakan ketik perintah cepat untuk mendapatkan 
 
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Transaksi Penjualan</label>
+                        <label for="selectFakturStruk" class="block text-xs font-bold text-slate-700 mb-1">Pilih Transaksi Penjualan</label>
                         <select id="selectFakturStruk" onchange="generateStrukMessage()" 
                                 class="w-full text-xs p-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             <option value="">-- Pilih Transaksi Kasir --</option>
@@ -297,13 +298,13 @@ Halo! Saya asisten virtual toko. Silakan ketik perintah cepat untuk mendapatkan 
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-500 mb-1">Nomor WhatsApp Penerima (Pelanggan)</label>
+                        <label for="targetPhoneStruk" class="block text-[11px] font-bold text-slate-500 mb-1">Nomor WhatsApp Penerima (Pelanggan)</label>
                         <input type="text" id="targetPhoneStruk" placeholder="08xxxxxxxxxx" 
                                class="w-full p-2.5 rounded-xl border border-slate-300 font-mono text-xs">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Pratinjau Format Struk WhatsApp</label>
+                        <label for="previewPesanStruk" class="block text-xs font-bold text-slate-700 mb-1">Pratinjau Format Struk WhatsApp</label>
                         <textarea id="previewPesanStruk" rows="8" 
                                   class="w-full text-xs p-3.5 rounded-2xl border border-slate-300 font-mono bg-slate-50 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"
                                   placeholder="Pilih transaksi untuk menyusun teks struk digital otomatis..."></textarea>
@@ -333,7 +334,7 @@ Halo! Saya asisten virtual toko. Silakan ketik perintah cepat untuk mendapatkan 
 
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-2">Pilih Barang yang Masuk Promo Hari Ini:</label>
+                        <p class="block text-xs font-bold text-slate-700 mb-2">Pilih Barang yang Masuk Promo Hari Ini:</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto p-2 rounded-2xl border border-slate-200 bg-slate-50">
                             @foreach($barangPromo as $item)
                                 <label class="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer text-xs">
@@ -349,7 +350,7 @@ Halo! Saya asisten virtual toko. Silakan ketik perintah cepat untuk mendapatkan 
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Pratinjau Pesan Broadcast WhatsApp</label>
+                        <label for="previewPesanPromo" class="block text-xs font-bold text-slate-700 mb-1">Pratinjau Pesan Broadcast WhatsApp</label>
                         <textarea id="previewPesanPromo" rows="7" 
                                   class="w-full text-xs p-3.5 rounded-2xl border border-slate-300 font-mono bg-slate-50 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                     </div>
