@@ -21,10 +21,13 @@ Dokumen dalam folder `docs/scrum/` ini disusun untuk memenuhi 5 tujuan evaluasi 
 
 ## Ringkasan Arsitektur & Fitur Terselesaikan
 
-| Fase | Modul Utama | Status |
+| Fase / Branch | Modul Utama | Status |
 | :--- | :--- | :--- |
-| **Phase 1** | Setup Laravel, Tailwind CSS, Schema SQL (`bawara.sql`), Seeder & Lisensi MIT | Selesai |
-| **Phase 2** | Autentikasi, RBAC (`admin`, `kasir`, `gudang`), Master Barang, Kategori, Satuan, Pemasok, Pelanggan | Selesai |
-| **Phase 3** | Inventaris Multi-Batch FEFO, Penyesuaian Stok, Pembelian & Penerimaan Barang | Selesai |
-| **Phase 4** | Kasir POS Dual-Mode (Tunai & Utang), Buku Piutang, Moving Average Forecasting, Analisis & Laporan PDF/Excel | Selesai |
-| **Phase 5** | WhatsApp Business & Chatbot Interaktif (`bot-wa`), Perbaikan Quality Gate SonarCloud, Automated Tests & Scrum Docs | Selesai |
+| `feat/phase1-setup-auth-rbac` | Setup Laravel, Tailwind CSS, Schema SQL (`bawara.sql`), Autentikasi, RBAC (`admin`, `kasir`, `gudang`) & Manajemen Staf | Selesai |
+| `feat/phase2-catalog-inventory-fefo` | Master Barang, Kategori, Satuan, Pemasok, Pelanggan, Inventaris Multi-Batch FEFO & Pembelian | Selesai |
+| `feat/phase3-pos-piutang-forecasting` | Kasir POS Dual-Mode (Tunai & Utang), Buku Piutang & Moving Average Forecasting | Selesai |
+| `feat/phase4-analytics-reports-landing` | Dashboard Eksekutif, Analitik, 15 Laporan PDF/Excel & Landing Page Katalog | Selesai |
+| `feat/phase5-whatsapp-chatbot-ui` | WhatsApp Business & Chatbot Interaktif (`bot-wa`), Penyempurnaan UI & Lisensi MIT | Selesai |
+| `feat/phase6-sonarcloud-quality-fixes` | Perbaikan Quality Gate SonarCloud (Keamanan Dependensi, PDF, Bot WA & Aksesibilitas Blade) | Selesai |
+| `feat/phase7-phpunit-testing-suite` | Konfigurasi Testing SQLite & 22 PHPUnit Automated Tests (Unit & Feature) | Selesai |
+| `feat/sprint2-qa-scrum` | Dokumentasi Arsitektur Sistem, Sprint Planning, Daily Stand-up, Hambatan, Bukti Git & Refleksi AIK | Selesai |
