@@ -17,18 +17,18 @@
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
         <form method="GET" action="{{ route('stok.riwayat') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Dari Tanggal</label>
-                <input type="date" name="start_date" value="{{ $startDate }}"
+                <label for="riwayat-start-date" class="block text-[11px] font-bold text-slate-500 mb-1">Dari Tanggal</label>
+                <input id="riwayat-start-date" type="date" name="start_date" value="{{ $startDate }}"
                     class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Sampai Tanggal</label>
-                <input type="date" name="end_date" value="{{ $endDate }}"
+                <label for="riwayat-end-date" class="block text-[11px] font-bold text-slate-500 mb-1">Sampai Tanggal</label>
+                <input id="riwayat-end-date" type="date" name="end_date" value="{{ $endDate }}"
                     class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Jenis Pergerakan</label>
-                <select name="jenis_pergerakan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <label for="riwayat-jenis" class="block text-[11px] font-bold text-slate-500 mb-1">Jenis Pergerakan</label>
+                <select id="riwayat-jenis" name="jenis_pergerakan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
                     <option value="">Semua Jenis</option>
                     <option value="pembelian_masuk" {{ $jenisPergerakan === 'pembelian_masuk' ? 'selected' : '' }}>Pembelian Masuk</option>
                     <option value="penjualan_keluar" {{ $jenisPergerakan === 'penjualan_keluar' ? 'selected' : '' }}>Penjualan Keluar</option>
@@ -39,8 +39,8 @@
                 </select>
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Pilih Barang</label>
-                <select name="barang_id" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <label for="riwayat-barang" class="block text-[11px] font-bold text-slate-500 mb-1">Pilih Barang</label>
+                <select id="riwayat-barang" name="barang_id" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
                     <option value="">Semua Barang</option>
                     @foreach($barangList as $b)
                         <option value="{{ $b->id }}" {{ $barangId == $b->id ? 'selected' : '' }}>

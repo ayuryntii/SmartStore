@@ -13,8 +13,8 @@
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
         <form method="GET" action="{{ route('analisis.sering-habis') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Periode Analisis</label>
-                <select name="periode" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
+                <label for="sering-habis-periode" class="block text-[11px] font-bold text-slate-500 mb-1">Periode Analisis</label>
+                <select id="sering-habis-periode" name="periode" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
                     <option value="semua" {{ $periode === 'semua' ? 'selected' : '' }}>Semua Data Historis</option>
                     <option value="harian" {{ $periode === 'harian' ? 'selected' : '' }}>7 Hari Terakhir</option>
                     <option value="mingguan" {{ $periode === 'mingguan' ? 'selected' : '' }}>4 Minggu Terakhir</option>
@@ -22,12 +22,12 @@
                 </select>
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Dari Tanggal (Kustom)</label>
-                <input type="date" name="start_date" value="{{ $startDate }}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800">
+                <label for="sering-habis-start" class="block text-[11px] font-bold text-slate-500 mb-1">Dari Tanggal (Kustom)</label>
+                <input id="sering-habis-start" type="date" name="start_date" value="{{ $startDate }}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800">
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Sampai Tanggal (Kustom)</label>
-                <input type="date" name="end_date" value="{{ $endDate }}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800">
+                <label for="sering-habis-end" class="block text-[11px] font-bold text-slate-500 mb-1">Sampai Tanggal (Kustom)</label>
+                <input id="sering-habis-end" type="date" name="end_date" value="{{ $endDate }}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800">
             </div>
             <div class="flex items-end gap-2">
                 <button type="submit" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition">

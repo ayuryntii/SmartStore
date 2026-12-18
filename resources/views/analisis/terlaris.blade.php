@@ -13,12 +13,12 @@
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm max-w-xl">
         <form method="GET" action="{{ route('analisis.terlaris') }}" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Dari Tanggal</label>
-                <input type="date" name="start_date" value="{{ $startDate }}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800">
+                <label for="terlaris-start" class="block text-[11px] font-bold text-slate-500 mb-1">Dari Tanggal</label>
+                <input id="terlaris-start" type="date" name="start_date" value="{{ $startDate }}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800">
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Sampai Tanggal</label>
-                <input type="date" name="end_date" value="{{ $endDate }}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800">
+                <label for="terlaris-end" class="block text-[11px] font-bold text-slate-500 mb-1">Sampai Tanggal</label>
+                <input id="terlaris-end" type="date" name="end_date" value="{{ $endDate }}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800">
             </div>
             <div class="flex items-end gap-2">
                 <button type="submit" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800">

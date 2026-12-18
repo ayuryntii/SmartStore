@@ -24,7 +24,8 @@
             <form action="{{ route('rencana-belanja.update-status', $rencanaBelanja->id) }}" method="POST" class="flex items-center gap-1.5">
                 @csrf
                 @method('PATCH')
-                <select name="status_rencana" onchange="this.form.submit()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">
+                <label for="rencana-show-status" class="sr-only">Ubah Status Rencana Belanja</label>
+                <select id="rencana-show-status" name="status_rencana" onchange="this.form.submit()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">
                     <option value="draf" {{ $rencanaBelanja->status_rencana === 'draf' ? 'selected' : '' }}>Draf</option>
                     <option value="dipesan" {{ $rencanaBelanja->status_rencana === 'dipesan' ? 'selected' : '' }}>Dipesan</option>
                     <option value="selesai" {{ $rencanaBelanja->status_rencana === 'selesai' ? 'selected' : '' }}>Selesai</option>

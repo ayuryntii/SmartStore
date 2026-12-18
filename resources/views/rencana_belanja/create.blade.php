@@ -38,7 +38,8 @@
                         <template x-for="(row, index) in rows" :key="index">
                             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                                 <div class="flex-1">
-                                    <div class="flex items-center gap-2">
+                                    <label class="flex items-center gap-2">
+                                        <span class="sr-only">Pilih Barang Rencana Belanja</span>
                                         <select :name="`items[${index}][barang_id]`" x-model="row.barang_id" required
                                             class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs text-slate-900 font-bold">
                                             <option value="">-- Pilih Barang --</option>
@@ -46,15 +47,17 @@
                                                 <option :value="b.id" x-text="`${b.nama_barang} (Stok: ${b.stok_saat_ini})`"></option>
                                             </template>
                                         </select>
-                                    </div>
+                                    </label>
                                     <span x-show="row.alasan" class="text-[10px] text-amber-700 font-semibold block mt-1" x-text="`Sebab: ${row.alasan}`"></span>
                                 </div>
 
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <label class="text-[11px] font-bold text-slate-500">Jumlah Butuh:</label>
-                                    <input type="number" step="0.001" min="0.001" required :name="`items[${index}][jumlah_dibutuhkan]`"
-                                        x-model.number="row.jumlah_dibutuhkan"
-                                        class="w-24 px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 text-center">
+                                    <label class="flex items-center gap-2">
+                                        <span class="text-[11px] font-bold text-slate-500">Jumlah Butuh:</span>
+                                        <input type="number" step="0.001" min="0.001" required :name="`items[${index}][jumlah_dibutuhkan]`"
+                                            x-model.number="row.jumlah_dibutuhkan"
+                                            class="w-24 px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 text-center">
+                                    </label>
                                     <button type="button" @click="removeRow(index)" class="p-1 text-slate-400 hover:text-rose-600">
                                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                                     </button>
@@ -77,14 +80,14 @@
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Pengaturan Rencana</h3>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Rencana Kulakan <span class="text-rose-500">*</span></label>
-                        <input type="date" name="tanggal_rencana" value="{{ date('Y-m-d') }}" required
+                        <label for="rencana-tanggal" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Rencana Kulakan <span class="text-rose-500">*</span></label>
+                        <input id="rencana-tanggal" type="date" name="tanggal_rencana" value="{{ date('Y-m-d') }}" required
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Status Rencana</label>
-                        <select name="status_rencana" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900">
+                        <label for="rencana-status" class="block text-xs font-bold text-slate-700 mb-1">Status Rencana</label>
+                        <select id="rencana-status" name="status_rencana" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900">
                             <option value="draf" selected>Draf (Daftar Pengingat Belanja)</option>
                             <option value="dipesan">Dipesan (Pesanan Sedang Dikirim)</option>
                             <option value="selesai">Selesai</option>
@@ -92,8 +95,8 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan</label>
-                        <textarea name="catatan" rows="3" placeholder="Catatan kulakan belanja..."
+                        <label for="rencana-catatan" class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan</label>
+                        <textarea id="rencana-catatan" name="catatan" rows="3" placeholder="Catatan kulakan belanja..."
                             class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900"></textarea>
                     </div>
 

@@ -35,8 +35,8 @@
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
         <form method="GET" action="{{ route('analisis.prediksi') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Periode Riwayat Penjualan</label>
-                <select name="history_days" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
+                <label for="prediksi-history-days" class="block text-[11px] font-bold text-slate-500 mb-1">Periode Riwayat Penjualan</label>
+                <select id="prediksi-history-days" name="history_days" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
                     <option value="7" {{ $historyDays == 7 ? 'selected' : '' }}>7 Hari Terakhir</option>
                     <option value="14" {{ $historyDays == 14 ? 'selected' : '' }}>14 Hari Terakhir</option>
                     <option value="30" {{ $historyDays == 30 ? 'selected' : '' }}>30 Hari Terakhir (Standar)</option>
@@ -44,8 +44,8 @@
                 </select>
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Hari Perencanaan Kedepan</label>
-                <select name="planning_days" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
+                <label for="prediksi-planning-days" class="block text-[11px] font-bold text-slate-500 mb-1">Hari Perencanaan Kedepan</label>
+                <select id="prediksi-planning-days" name="planning_days" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
                     <option value="3" {{ $planningDays == 3 ? 'selected' : '' }}>3 Hari Kedepan</option>
                     <option value="7" {{ $planningDays == 7 ? 'selected' : '' }}>7 Hari / 1 Minggu Kedepan</option>
                     <option value="14" {{ $planningDays == 14 ? 'selected' : '' }}>14 Hari / 2 Minggu Kedepan</option>
@@ -53,8 +53,8 @@
                 </select>
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Kategori</label>
-                <select name="kategori_id" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
+                <label for="prediksi-kategori" class="block text-[11px] font-bold text-slate-500 mb-1">Kategori</label>
+                <select id="prediksi-kategori" name="kategori_id" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-brand-600">
                     <option value="">Semua Kategori</option>
                     @foreach($kategoris as $k)
                         <option value="{{ $k->id }}" {{ $kategoriId == $k->id ? 'selected' : '' }}>{{ $k->nama_kategori }}</option>
